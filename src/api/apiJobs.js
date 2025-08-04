@@ -70,11 +70,13 @@ export async function saveJob(token, { alreadySaved }, saveData) {
   const supabase = await supabaseClient(token);
 
   if (alreadySaved) {
-    // If the job is already saved, remove it
     const { data, error: deleteError } = await supabase
       .from("saved_jobs")
       .delete()
-      .eq("job_id", saveData.job_id);
+      .match({
+        job_id: saveData.job_id,
+        user_id: saveData.user_id,
+      });
 
     if (deleteError) {
       console.error("Error removing saved job:", deleteError);
@@ -83,7 +85,6 @@ export async function saveJob(token, { alreadySaved }, saveData) {
 
     return data;
   } else {
-    // If the job is not saved, add it to saved jobs
     const { data, error: insertError } = await supabase
       .from("saved_jobs")
       .insert([saveData])
@@ -97,6 +98,7 @@ export async function saveJob(token, { alreadySaved }, saveData) {
     return data;
   }
 }
+
 
 // - job isOpen toggle - (recruiter_id = auth.uid())
 export async function updateHiringStatus(token, { job_id }, isOpen) {

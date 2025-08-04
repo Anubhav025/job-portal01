@@ -1,6 +1,6 @@
 import { getCompanies } from "@/api/apiCompanies";
 import { addNewJob } from "@/api/apiJobs";
-// import AddCompanyDrawer from "@/components/add-company-drawer";
+import AddCompanyDrawer from "@/components/add-company-drawer";
 import { Button } from "@/components/ui/button";
 
 import { Input } from "@/components/ui/input";
@@ -29,7 +29,7 @@ const schema = z.object({
   description: z.string().min(1, { message: "Description is required" }),
   location: z.string().min(1, { message: "Select a location" }),
   company_id: z.string().min(1, { message: "Select or Add a new Company" }),
-  requirements: z.string().min(1, { message: "Requirements are required" }),
+  requirement: z.string().min(1, { message: "Requirement are required" }),
 });
 
 const PostJob = () => {
@@ -42,7 +42,7 @@ const PostJob = () => {
     control,
     formState: { errors },
   } = useForm({
-    defaultValues: { location: "", company_id: "", requirements: "" },
+    defaultValues: { location: "", company_id: "", requirement: "" },
     resolver: zodResolver(schema),
   });
 
@@ -159,14 +159,14 @@ const PostJob = () => {
         )}
 
         <Controller
-          name="requirements"
+          name="requirement"
           control={control}
           render={({ field }) => (
             <MDEditor value={field.value} onChange={field.onChange} />
           )}
         />
-        {errors.requirements && (
-          <p className="text-red-500">{errors.requirements.message}</p>
+        {errors.requirement && (
+          <p className="text-red-500">{errors.requirement.message}</p>
         )}
         {errors.errorCreateJob && (
           <p className="text-red-500">{errors?.errorCreateJob?.message}</p>
